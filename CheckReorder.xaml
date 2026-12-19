@@ -1,0 +1,23 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CheckReorder" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Qty" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_ReorderLevel" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_UnitCost" Type="InArgument(x:Decimal)" />
+    <x:Property Name="out_OrderQty" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_Cost" Type="OutArgument(x:Decimal)" />
+    <x:Property Name="out_Status" Type="OutArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation><sco:Collection x:TypeArguments="x:String"><x:String>System</x:String><x:String>UiPath.Core</x:String></sco:Collection></TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation><sco:Collection x:TypeArguments="AssemblyReference"><AssemblyReference>System</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>Microsoft.VisualBasic</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference></sco:Collection></TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Check reorder - decide one low product" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <If Condition="[in_Qty &lt; 0 OrElse in_ReorderLevel &lt; 0 OrElse in_UnitCost &lt; 0 OrElse in_Qty &gt; in_ReorderLevel]" DisplayName="Are the low-product inputs invalid?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2"><Throw Exception="[New BusinessRuleException(&quot;Reorder requires non-negative values and Qty at or below ReorderLevel.&quot;)]" DisplayName="Throw invalid stock values" sap2010:WorkflowViewState.IdRef="Throw_1" /></Sequence></If.Then>
+    </If>
+    <Assign DisplayName="Calculate order quantity" sap2010:WorkflowViewState.IdRef="Assign_1"><Assign.To><OutArgument x:TypeArguments="x:Int32">[out_OrderQty]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[in_ReorderLevel * 2 - in_Qty]</InArgument></Assign.Value></Assign>
+    <Assign DisplayName="Calculate order cost" sap2010:WorkflowViewState.IdRef="Assign_2"><Assign.To><OutArgument x:TypeArguments="x:Decimal">[out_Cost]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Decimal">[out_OrderQty * in_UnitCost]</InArgument></Assign.Value></Assign>
+    <If Condition="[out_Cost &gt; 10000D]" DisplayName="Does the cost exceed 10,000?" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3"><Assign DisplayName="Needs manager approval" sap2010:WorkflowViewState.IdRef="Assign_3"><Assign.To><OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">Needs approval</InArgument></Assign.Value></Assign></Sequence></If.Then>
+      <If.Else><Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4"><Assign DisplayName="Order within the limit" sap2010:WorkflowViewState.IdRef="Assign_4"><Assign.To><OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">Ordered</InArgument></Assign.Value></Assign></Sequence></If.Else>
+    </If>
+  </Sequence>
+</Activity>

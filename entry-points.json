@@ -1,0 +1,26 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "8a3bed28-8b11-4284-afbd-9cfb8e3fa29e",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_StockPath": {
+            "type": "string",
+            "x-default-expression": "\"Data\\Stock.xlsx\"",
+            "default": "Data\\Stock.xlsx"
+          },
+          "in_OutputPath": {
+            "type": "string",
+            "x-default-expression": "\"Data\\Output\\ReorderList.xlsx\"",
+            "default": "Data\\Output\\ReorderList.xlsx"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

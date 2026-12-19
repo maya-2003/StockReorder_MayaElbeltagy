@@ -1,0 +1,65 @@
+[
+  {
+    "CaseName": "At reorder level",
+    "Qty": "10",
+    "ReorderLevel": "10",
+    "UnitCost": "500",
+    "ExpectedOrderQty": "10",
+    "ExpectedCost": "5000",
+    "ExpectedStatus": "Ordered"
+  },
+  {
+    "CaseName": "Exactly 10000",
+    "Qty": "0",
+    "ReorderLevel": "10",
+    "UnitCost": "500",
+    "ExpectedOrderQty": "20",
+    "ExpectedCost": "10000",
+    "ExpectedStatus": "Ordered"
+  },
+  {
+    "CaseName": "Just over 10000",
+    "Qty": "0",
+    "ReorderLevel": "10",
+    "UnitCost": "500.01",
+    "ExpectedOrderQty": "20",
+    "ExpectedCost": "10000.2",
+    "ExpectedStatus": "Needs approval"
+  },
+  {
+    "CaseName": "Normal ordered",
+    "Qty": "8",
+    "ReorderLevel": "20",
+    "UnitCost": "250",
+    "ExpectedOrderQty": "32",
+    "ExpectedCost": "8000",
+    "ExpectedStatus": "Ordered"
+  },
+  {
+    "CaseName": "Normal approval",
+    "Qty": "2",
+    "ReorderLevel": "5",
+    "UnitCost": "4875",
+    "ExpectedOrderQty": "8",
+    "ExpectedCost": "39000",
+    "ExpectedStatus": "Needs approval"
+  },
+  {
+    "CaseName": "Zero stock",
+    "Qty": "0",
+    "ReorderLevel": "4",
+    "UnitCost": "6200",
+    "ExpectedOrderQty": "8",
+    "ExpectedCost": "49600",
+    "ExpectedStatus": "Needs approval"
+  },
+  {
+    "CaseName": "Below 10000",
+    "Qty": "0",
+    "ReorderLevel": "10",
+    "UnitCost": "499.99",
+    "ExpectedOrderQty": "20",
+    "ExpectedCost": "9999.8",
+    "ExpectedStatus": "Ordered"
+  }
+]

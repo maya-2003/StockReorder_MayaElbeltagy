@@ -1,0 +1,63 @@
+LOW-STOCK REORDER - Maya Elbeltagy
+
+Open project.json in UiPath Studio. Run Main.xaml.
+Input: Data\Stock.xlsx, sheet Stock.
+Output: Data\Output\ReorderList.xlsx, sheet ReorderList.
+Close the output workbook before running again.
+
+WORKFLOWS
+Main.xaml follows the instructor's RefundStateMachine pattern:
+Init reads stock and uses LINQ for Qty <= ReorderLevel.
+Get Next checks the row index.
+Process invokes CheckReorder.xaml for one product and stores its results.
+End writes the output and logs the LINQ summary.
+Every transition has a condition.
+
+CheckReorder.xaml takes Qty, ReorderLevel and UnitCost.
+Order Qty = ReorderLevel * 2 - Qty.
+Cost = Order Qty * UnitCost.
+Only cost > 10000 needs approval. Exactly 10000 is Ordered.
+The workflow rejects negative inputs or a product above its reorder level
+with BusinessRuleException. Main logs a product error and ends without
+writing an incomplete new report.
+
+ERROR HANDLING
+An unreadable/missing stock workbook is caught in Init: one Error log,
+then a transition to End without writing a new report.
+An output folder is created automatically. A previous output is replaced
+on a successful run so old rows do not remain.
+A save failure is logged in End; it does not produce a success summary.
+When no products are low, the output has headers and the summary is zero.
+
+TESTS
+Tests\CheckReorder_TestCase.xaml uses Given, When, Then, like RefundRules.
+Its seven data rows are registered through
+.variations\ReorderTestData_TestData.json and .variations\config.json.
+The matching editable test-data workbook is
+Tests\ReorderTestData_MayaElbeltagy.xlsx, sheet TestData.
+Studio uses the JSON variations when running the test. If you edit the
+Excel test data, import it again using Add Test Data in Studio.
+Each row checks order quantity, cost and status with Testing activities.
+Use Test Explorer -> Run for CheckReorder_TestCase to run the variations.
+
+EXPECTED NORMAL RESULT
+15 products read, 8 low products.
+3 Ordered products total 14,575.00 EGP; 5 Needs approval.
+P-01: quantity 32, cost 8000, Ordered.
+P-05 is included because Qty equals ReorderLevel.
+
+VERIFIED LOCALLY
+All seven test rows and all 21 assertions passed.
+Normal output was checked independently against every expected row.
+Missing-file handling reached End with one error line.
+A no-low-products run produced headers and a zero summary.
+Temporarily lowering the approval limit caused the exactly-10000 test to
+fail. The correct 10000 limit was restored and the case rerun.
+
+SUBMISSION
+Submit the project ZIP, the generated output workbook renamed
+ReorderList_MayaElbeltagy.xlsx, the test-data workbook, a public GitHub
+repository link, and genuine screenshots of Studio's Output panel and
+Test Explorer showing your final run and passing test variations.
+The robot does not send actual supplier orders or approval emails;
+Ordered and Needs approval are the required workbook statuses.

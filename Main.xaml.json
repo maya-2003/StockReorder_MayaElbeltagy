@@ -1,0 +1,33 @@
+{
+  "DisplayName": "Main",
+  "Tooltip": null,
+  "HelpLink": null,
+  "Color": null,
+  "OriginalIconFileName": null,
+  "Arguments": [
+    {
+      "Name": "in_StockPath",
+      "DisplayName": "in_StockPath",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": "Data\\Stock.xlsx",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    },
+    {
+      "Name": "in_OutputPath",
+      "DisplayName": "in_OutputPath",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": "Data\\Output\\ReorderList.xlsx",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    }
+  ]
+}
